@@ -1,0 +1,5 @@
+# This file keeps the model directory in git
+# Place your model files here:
+# - earthquake_rf_model.joblib
+# - earthquake_rf_model.pkl  
+# - model_info.joblib

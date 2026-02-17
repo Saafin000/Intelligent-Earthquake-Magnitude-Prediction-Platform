@@ -60,3 +60,10 @@ dist/
 .parcel-cache/
 .next/
 out/
+
+# Model files (too large for GitHub - 1.27GB each)
+model/*.joblib
+model/*.pkl
+
+# Keep model directory structure
+!model/.gitkeep
