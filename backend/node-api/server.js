@@ -12,9 +12,12 @@ app.use(express.json());
 
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://mongo:27017/earthquake_db';
-mongoose.connect(MONGODB_URI)
+mongoose.connect(MONGODB_URI, {
+  serverSelectionTimeoutMS: 10000,
+  socketTimeoutMS: 45000,
+})
   .then(() => console.log('✅ MongoDB connected'))
-  .catch(err => console.error('❌ MongoDB connection error:', err));
+  .catch(err => console.error('❌ MongoDB connection error:', err.message));
 
 // Prediction Schema
 const predictionSchema = new mongoose.Schema({
@@ -76,19 +79,25 @@ app.post('/api/predict', async (req, res) => {
     // Call Python ML service
     const mlResponse = await axios.post(`${ML_SERVICE_URL}/predict`, req.body);
     
-    // Save to database
-    const prediction = new Prediction({
-      input: req.body,
-      prediction: mlResponse.data,
-      source: req.body.source || 'manual'
-    });
-    
-    await prediction.save();
+    // Try to save to database, but don't fail if MongoDB is down
+    let saved_id = null;
+    try {
+      const prediction = new Prediction({
+        input: req.body,
+        prediction: mlResponse.data,
+        source: req.body.source || 'manual'
+      });
+      
+      const savedPrediction = await prediction.save();
+      saved_id = savedPrediction._id;
+    } catch (dbError) {
+      console.warn('Database save failed, continuing without saving:', dbError.message);
+    }
     
     res.json({
       success: true,
       data: mlResponse.data,
-      saved_id: prediction._id
+      saved_id: saved_id || 'not-saved'
     });
   } catch (error) {
     console.error('Prediction error:', error.message);

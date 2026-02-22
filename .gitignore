@@ -67,3 +67,13 @@ model/*.pkl
 
 # Keep model directory structure
 !model/.gitkeep
+
+# Documentation files (keeping only README.md)
+DATA_INPUT_EXPLANATION.md
+FINAL_PRESENTATION_GUIDE.md
+GAMMA_AI_COMPLETE_RESOURCE.md
+PLATFORM_READY.md
+PLATFORM_WORKING.md
+PPT_PRESENTATION_CONTENT.md
+PRESENTATION_READY.md
+PRESENTATION_SCRIPT.md

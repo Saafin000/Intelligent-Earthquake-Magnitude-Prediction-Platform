@@ -24,7 +24,7 @@ function App() {
             <div className="seismic-wave"></div>
             <div className="seismic-wave"></div>
           </div>
-          <h2 className="loading-text">🌍 Initializing Earthquake Prediction Platform</h2>
+          <h2 className="loading-text">🌍 Initializing SeismicAI Platform</h2>
           <div className="loading-bar">
             <div className="loading-progress"></div>
           </div>
@@ -45,7 +45,7 @@ function App() {
             <div className="logo-section">
               <div className="logo-icon">🌍</div>
               <div className="header-text">
-                <h1 className="main-title">Earthquake Prediction</h1>
+                <h1 className="main-title">SeismicAI</h1>
                 <p className="subtitle">AI-Powered Seismic Analysis</p>
               </div>
             </div>
@@ -110,7 +110,7 @@ function App() {
         <footer className="app-footer">
           <div className="footer-content">
             <div className="footer-left">
-              <p>© 2024 Earthquake Prediction Platform</p>
+              <p>© 2024 SeismicAI Platform</p>
               <span className="footer-divider">|</span>
               <p>Powered by RandomForest ML</p>
             </div>
