@@ -27,6 +27,43 @@ app.add_middleware(
 MODEL_PATH = os.getenv("MODEL_PATH", "../../model/earthquake_rf_model.joblib")
 MODEL_INFO_PATH = os.getenv("MODEL_INFO_PATH", "../../model/model_info.joblib")
 
+def download_model_if_needed():
+    """Download model from Hugging Face if not present locally."""
+    import requests
+
+    hf_model_url = os.getenv("HF_MODEL_URL")
+    hf_model_info_url = os.getenv("HF_MODEL_INFO_URL")
+
+    if not hf_model_url:
+        return  # No HF URL set, use local path
+
+    os.makedirs("model", exist_ok=True)
+    local_model = "model/earthquake_rf_model.joblib"
+    local_info = "model/model_info.joblib"
+
+    if not os.path.exists(local_model):
+        print("⬇️ Downloading model from Hugging Face...")
+        r = requests.get(hf_model_url, stream=True)
+        with open(local_model, "wb") as f:
+            for chunk in r.iter_content(chunk_size=8192):
+                f.write(chunk)
+        print("✅ Model downloaded!")
+
+    if not os.path.exists(local_info) and hf_model_info_url:
+        print("⬇️ Downloading model info from Hugging Face...")
+        r = requests.get(hf_model_info_url, stream=True)
+        with open(local_info, "wb") as f:
+            for chunk in r.iter_content(chunk_size=8192):
+                f.write(chunk)
+        print("✅ Model info downloaded!")
+
+    return local_model, local_info
+
+# Try to download from HF if URLs are set
+result = download_model_if_needed()
+if result:
+    MODEL_PATH, MODEL_INFO_PATH = result
+
 try:
     model = joblib.load(MODEL_PATH)
     model_info = joblib.load(MODEL_INFO_PATH)
